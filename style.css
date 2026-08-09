@@ -1,0 +1,316 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    color: #222;
+}
+
+.app {
+    width: 100%;
+    padding: 15px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: 26px;
+    margin-bottom: 15px;
+}
+
+.month-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+.month-controls button,
+#todayBtn {
+    border: none;
+    background: #222;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+#todayBtn {
+    margin-top: 10px;
+}
+
+/* TABLE SCROLL AREA */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: auto;
+    max-height: 75vh;
+    background: white;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+/* TABLE */
+
+table {
+    border-collapse: separate;
+    border-spacing: 0;
+    min-width: max-content;
+}
+
+/* CELLS */
+
+th,
+td {
+    border-right: 1px solid #ccc;
+    border-bottom: 1px solid #ccc;
+
+    text-align: center;
+
+    height: 48px;
+    min-width: 48px;
+
+    padding: 5px;
+}
+
+/* HEADER */
+
+th {
+    background: #222;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+}
+
+/* S.NO */
+
+th:first-child,
+td:first-child {
+    position: sticky;
+    left: 0;
+
+    min-width: 55px;
+    width: 55px;
+
+    background: #333;
+    color: white;
+
+    z-index: 6;
+}
+
+/* ACTIVITY COLUMN */
+
+th:nth-child(2),
+td:nth-child(2) {
+    position: sticky;
+    left: 55px;
+
+    min-width: 190px;
+    width: 190px;
+
+    text-align: left;
+
+    padding: 8px;
+
+    background: white;
+    color: #222;
+
+    z-index: 6;
+}
+
+/* ACTIVITY HEADER */
+
+th:nth-child(2) {
+    background: #222;
+    color: white;
+}
+
+/* CHECKBOX CELLS */
+
+td.activity {
+    cursor: pointer;
+    font-size: 21px;
+
+    user-select: none;
+
+    transition: transform 0.1s;
+}
+
+td.activity:active {
+    transform: scale(0.9);
+}
+
+/* COMPLETED */
+
+td.completed {
+    background: #b7f7c5;
+}
+
+/* NOT COMPLETED */
+
+td.not-completed {
+    background: #ffd6d6;
+}
+
+/* TODAY */
+
+.today {
+    background: #ffe58a !important;
+    color: #222 !important;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .app {
+        padding: 8px;
+    }
+
+    h1 {
+        font-size: 21px;
+    }
+
+    .month-controls {
+        gap: 8px;
+    }
+
+    .month-controls button,
+    #todayBtn {
+        padding: 9px 12px;
+        font-size: 14px;
+    }
+
+    .table-container {
+        max-height: 78vh;
+
+        /* smoother phone scrolling */
+        -webkit-overflow-scrolling: touch;
+    }
+
+    th,
+    td {
+        height: 50px;
+        min-width: 50px;
+    }
+
+    th:first-child,
+    td:first-child {
+        min-width: 48px;
+        width: 48px;
+    }
+
+    th:nth-child(2),
+    td:nth-child(2) {
+        left: 48px;
+
+        min-width: 165px;
+        width: 165px;
+
+        font-size: 14px;
+    }
+
+    td.activity {
+        font-size: 20px;
+    }
+}
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 15px 0;
+    flex-wrap: wrap;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 12px 18px;
+    min-width: 140px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+}
+
+.stat-card span {
+    display: block;
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.stat-card strong {
+    font-size: 20px;
+}
+
+@media (max-width: 600px) {
+
+    .stats {
+        gap: 6px;
+    }
+
+    .stat-card {
+        min-width: 105px;
+        padding: 10px 8px;
+    }
+
+    .stat-card span {
+        font-size: 11px;
+    }
+
+    .stat-card strong {
+        font-size: 17px;
+    }
+}
+.activity-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.activity-controls input {
+    width: 300px;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.activity-controls button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #2e7d32;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.activity-controls button:active {
+    transform: scale(0.97);
+}
+
+.delete-activity {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 16px;
+    margin-left: 8px;
+}
+
+.activity-name {
+    outline: none;
+}

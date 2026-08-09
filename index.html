@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monthly Routine Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <header>
+            <h1>📅 Monthly Routine Tracker</h1>
+
+            <div class="month-controls">
+                <button id="prevMonth">←</button>
+                <h2 id="monthTitle"></h2>
+                <button id="nextMonth">→</button>
+            </div>
+
+            <button id="todayBtn">Today</button>
+            <div class="stats">
+
+    <div class="stat-card">
+        <span>Today's Progress</span>
+        <strong id="todayProgress">0 / 18</strong>
+    </div>
+
+    <div class="stat-card">
+        <span>Completed</span>
+        <strong id="completedCount">0</strong>
+    </div>
+
+    <div class="stat-card">
+        <span>Not Completed</span>
+        <strong id="notCompletedCount">0</strong>
+    </div>
+<div class="activity-controls">
+
+    <input
+        type="text"
+        id="newActivity"
+        placeholder="Add new activity..."
+        maxlength="40">
+
+    <button id="addActivity">+ Add</button>
+
+</div>
+</div>
+        </header>
+
+        <div class="table-container">
+            <table id="routineTable">
+                <thead>
+                    <tr id="tableHeader">
+                    </tr>
+                </thead>
+
+                <tbody id="tableBody">
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
